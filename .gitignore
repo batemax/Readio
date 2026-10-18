@@ -30,3 +30,12 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Readio local artifacts
+node_modules/
+dist/
+backend/bin/
+.env.*
+!.env.example
+.DS_Store
+*.log
