@@ -1,0 +1,28 @@
+services:
+  readio:
+    environment:
+      DB_DRIVER: postgres
+      DATABASE_URL: "postgres://readio:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/readio?sslmode=disable"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17.11-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: readio
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
+      POSTGRES_DB: readio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U readio -d readio"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:

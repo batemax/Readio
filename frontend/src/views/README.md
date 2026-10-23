@@ -1,3 +1,3 @@
 # 页面
 
-预留订阅源、合并配置和系统设置页面，当前入口为 App.vue。
+`LoginView.vue` 提供管理员登录与语言切换；登录后的订阅管理、输出与预览集中在 `src/App.vue`，业务组件位于 `src/components/`。

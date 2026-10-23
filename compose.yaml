@@ -1,0 +1,28 @@
+services:
+  readio:
+    build:
+      context: .
+    image: readio:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      HTTP_ADDR: ":8080"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:?Set PUBLIC_BASE_URL to the public http(s) origin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD to at least 12 characters}"
+      APP_SECRET: "${APP_SECRET:?Set APP_SECRET to a base64 encoded 32-byte value}"
+      DB_DRIVER: sqlite
+      SQLITE_PATH: /data/readio.db
+      STATIC_DIR: /app/web
+      TRUSTED_PROXY_CIDRS: "${TRUSTED_PROXY_CIDRS:-}"
+    volumes:
+      - readio-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  readio-data:

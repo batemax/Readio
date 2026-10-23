@@ -35,6 +35,10 @@ go.work.sum
 node_modules/
 dist/
 backend/bin/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
 .env.*
 !.env.example
 .DS_Store

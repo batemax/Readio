@@ -1,0 +1,17 @@
+.git
+.gitignore
+.ai
+docs
+deploy
+node_modules
+frontend/node_modules
+frontend/dist
+backend/bin
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
