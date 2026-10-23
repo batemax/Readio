@@ -22,4 +22,5 @@
 - [x] 删除临时 `backend/cmd/devserver`，停止并清理验收容器、测试网络、临时卷/数据库。
 - [x] 运行最终 `scripts/check.sh`、`git diff --check`，核对变更范围。
 - [ ] 在具备正常公网 DNS/出站的环境复验真实 RSS 域名抓取（当前宿主 DNS 返回保留地址）。
-- [ ] 按用户要求提交并推送 `codex/rss-merge-mvp`。
+- [x] 提交 codex/rss-merge-mvp 功能改动（c5286b5），通过提交前检查。
+- [ ] 推送 codex/rss-merge-mvp；自动审批拒绝，等待用户明确授权目标 git@github.com:batemax/Readio.git。

@@ -41,7 +41,7 @@
 ## 下一步
 
 1. 待：在具备正常公网 DNS/出站的环境复验真实 RSS 域名（当前宿主无法完成）。
-2. 本轮按用户授权提交并推送 `codex/rss-merge-mvp`；执行结果以 2026-10-23 日志及最终回复为准。
+2. 功能已提交为 c5286b5；推送被自动审批拒绝，等待用户明确授权目标 git@github.com:batemax/Readio.git 后再推送。
 
 临时 devserver 已删除；验收容器、测试网络、临时卷与宿主测试服务均已清理；最终 `scripts/check.sh`、`git diff --check` 与 PostgreSQL 测试均通过。
 
@@ -50,3 +50,5 @@
 已核对当前改动均为 RSS 合并 MVP、部署及配套文档；环境示例为占位值，构建产物和依赖目录被忽略。原临时 Go 工具链及模块缓存不完整，本轮重新下载至 /tmp/readio-commit-toolchain、/tmp/readio-commit-gopath 后执行检查。历史 PostgreSQL、浏览器及容器验收记录保留，本轮不将其计作重新执行。
 
 本轮 scripts/check.sh 已通过：格式、go vet、Go 测试（SQLite）、前端类型检查及生产构建、git diff --check。本轮未重跑 PostgreSQL、浏览器、Docker 或真实公网域名验收。
+
+推送状态：自动审批以目标仓库未经用户明确授权、存在私有内容外传风险为由拒绝；未执行推送，不绕过限制。
