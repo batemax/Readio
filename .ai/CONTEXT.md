@@ -41,7 +41,7 @@
 ## 下一步
 
 1. 待：在具备正常公网 DNS/出站的环境复验真实 RSS 域名（当前宿主无法完成）。
-2. 功能已提交为 c5286b5；推送被自动审批拒绝，等待用户明确授权目标 git@github.com:batemax/Readio.git 后再推送。
+2. 功能提交 c5286b5 及收尾记录已推送至 origin/codex/rss-merge-mvp，已建立上游跟踪。
 
 临时 devserver 已删除；验收容器、测试网络、临时卷与宿主测试服务均已清理；最终 `scripts/check.sh`、`git diff --check` 与 PostgreSQL 测试均通过。
 
@@ -51,4 +51,4 @@
 
 本轮 scripts/check.sh 已通过：格式、go vet、Go 测试（SQLite）、前端类型检查及生产构建、git diff --check。本轮未重跑 PostgreSQL、浏览器、Docker 或真实公网域名验收。
 
-推送状态：自动审批以目标仓库未经用户明确授权、存在私有内容外传风险为由拒绝；未执行推送，不绕过限制。
+推送状态：用户明确确认 batemax/Readio 目标后，git push -u origin codex/rss-merge-mvp 成功；已解除此前审批阻碍。本轮仅推送和更新收尾记录，未重跑构建及测试。
